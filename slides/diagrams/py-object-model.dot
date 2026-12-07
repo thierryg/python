@@ -1,0 +1,20 @@
+digraph objmodel {
+  bgcolor="transparent"; rankdir=LR; nodesep=0.3;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        color="#2c3e50", fillcolor="#eaf2fb"];
+  edge [color="#2c3e50", fontname="DejaVu Sans", fontsize=9];
+
+  subgraph cluster_var {
+    label="Names (variables)"; style=dashed; color="#95a5a6"; fontsize=10;
+    a [label="a", fillcolor="#fdf0d5"];
+    b [label="b", fillcolor="#fdf0d5"];
+  }
+  obj [label="object\n= identity id()\n+ type type()\n+ value", fillcolor="#d5f5e3"];
+
+  a -> obj [label="binds to\n(reference)"];
+  b -> obj [label="also binds\n(alias)"];
+
+  note [shape=note, fillcolor="#f4ecf7", fontsize=9,
+        label="Assignment binds a name to an object;\nit never copies. In Python, everything\nis an object — int, str, function, class, module."];
+  obj -> note [style=invis];
+}

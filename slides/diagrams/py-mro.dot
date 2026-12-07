@@ -1,0 +1,23 @@
+digraph mro {
+  bgcolor="transparent"; rankdir=BT; nodesep=0.5;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12,
+        color="#2c3e50", fillcolor="#eaf2fb"];
+  edge [color="#2c3e50", arrowsize=0.8];
+
+  object [label="object", fillcolor="#f4ecf7"];
+  D [label="D"];
+  B [label="B(D)"];
+  C [label="C(D)"];
+  A [label="A(B, C)", fillcolor="#d5f5e3"];
+
+  D -> object;
+  B -> D;
+  C -> D;
+  A -> B;
+  A -> C;
+
+  mro [shape=note, fillcolor="#fdf0d5", fontsize=10,
+       label="C3 linearization (A.__mro__):\nA → B → C → D → object\nsuper() follows this order"];
+  { rank=same; A; mro; }
+  A -> mro [style=invis];
+}

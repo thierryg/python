@@ -1,0 +1,25 @@
+digraph legb {
+  bgcolor="transparent"; compound=true;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        color="#2c3e50", fillcolor="#ffffff"];
+
+  subgraph cluster_b {
+    label="B — Built-in\n(len, print, open, …)"; style="rounded,filled";
+    fillcolor="#f4ecf7"; color="#8e44ad"; fontname="DejaVu Sans"; fontsize=11;
+    subgraph cluster_g {
+      label="G — Global\n(names at module top level)"; style="rounded,filled";
+      fillcolor="#eaf2fb"; color="#2980b9"; fontname="DejaVu Sans"; fontsize=11;
+      subgraph cluster_e {
+        label="E — Enclosing\n(outer function, closures)"; style="rounded,filled";
+        fillcolor="#eafaf1"; color="#27ae60"; fontname="DejaVu Sans"; fontsize=11;
+        subgraph cluster_l {
+          label="L — Local\n(inside the current function)"; style="rounded,filled";
+          fillcolor="#fdf0d5"; color="#e67e22"; fontname="DejaVu Sans"; fontsize=11;
+          name [label="a name", fillcolor="#ffffff"];
+        }
+      }
+    }
+  }
+  legend [shape=plaintext, fillcolor="transparent",
+          label="Name lookup order: L → E → G → B\nglobal / nonlocal change where an assignment binds"];
+}

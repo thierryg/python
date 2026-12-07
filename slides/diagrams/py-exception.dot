@@ -1,0 +1,18 @@
+digraph exc {
+  bgcolor="transparent"; rankdir=TB; nodesep=0.35; ranksep=0.4;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        color="#2c3e50", fillcolor="#eaf2fb"];
+  edge [color="#2c3e50", fontname="DejaVu Sans", fontsize=9];
+
+  try   [label="try:\n    risky()", fillcolor="#fdf0d5"];
+  raised [shape=diamond, label="exception\nraised?", fillcolor="#fef9e7"];
+  exc   [label="except E as e:\n    handle(e)", fillcolor="#fadbd8"];
+  els   [label="else:\n    (no exception)", fillcolor="#d5f5e3"];
+  fin   [label="finally:\n    cleanup()\n(always runs)", fillcolor="#f4ecf7"];
+
+  try -> raised;
+  raised -> exc [label="yes"];
+  raised -> els [label="no"];
+  exc -> fin;
+  els -> fin;
+}

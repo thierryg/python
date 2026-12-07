@@ -1,0 +1,15 @@
+digraph bytecode {
+  rankdir=LR; bgcolor="transparent";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        color="#2c3e50", fillcolor="#eaf2fb"];
+  edge [color="#2c3e50", fontname="DejaVu Sans", fontsize=9];
+
+  src  [label="Source\n(.py)", fillcolor="#fdf0d5"];
+  comp [label="Compiler\n(CPython front-end)"];
+  bc   [label="Bytecode\n(.pyc,\n__pycache__)", fillcolor="#d5f5e3"];
+  pvm  [label="Python Virtual Machine\n(CPython evaluation loop)"];
+  res  [label="Result", fillcolor="#fadbd8"];
+
+  src -> comp -> bc -> pvm -> res;
+  pvm -> bc [label="cached", style=dashed, constraint=false];
+}

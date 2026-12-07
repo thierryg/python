@@ -1,0 +1,20 @@
+# Slide build output
+slides/build/
+slides/python-slides.html
+
+# Python runtime/build artifacts (never commit these)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+build/
+dist/
+
+# OS cruft
+.DS_Store
